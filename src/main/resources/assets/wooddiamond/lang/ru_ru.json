@@ -1,0 +1,12 @@
+{
+  "block.wooddiamond.intake_station": "Станция приёмки сырья",
+  "block.wooddiamond.prep_station": "Станция подготовки",
+  "block.wooddiamond.assembly_station": "Станок изготовления кирок",
+  "block.wooddiamond.qc_station": "Станция контроля качества",
+  "block.wooddiamond.shipping_station": "Станция отправки",
+  "block.wooddiamond.director_computer": "Компьютер директора",
+  "block.wooddiamond.production_controller": "Пульт производства",
+  "item.wooddiamond.defective_pickaxe": "Бракованная деревянная кирка — ООО «Деревянный алмаз»",
+  "item.wooddiamond.defective_pickaxe.desc": "Не прошла контроль качества. Для копания непригодна.",
+  "itemGroup.wooddiamond": "WoodDiamond Factory"
+}

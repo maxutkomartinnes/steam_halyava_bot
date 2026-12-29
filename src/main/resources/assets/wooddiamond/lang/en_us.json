@@ -1,0 +1,12 @@
+{
+  "block.wooddiamond.intake_station": "Raw Intake Station",
+  "block.wooddiamond.prep_station": "Preparation Station",
+  "block.wooddiamond.assembly_station": "Pickaxe Assembly Station",
+  "block.wooddiamond.qc_station": "Quality Control Station",
+  "block.wooddiamond.shipping_station": "Shipping Station",
+  "block.wooddiamond.director_computer": "Director's Computer",
+  "block.wooddiamond.production_controller": "Production Controller",
+  "item.wooddiamond.defective_pickaxe": "Defective Wooden Pickaxe — Wood Diamond LLC",
+  "item.wooddiamond.defective_pickaxe.desc": "Failed quality control. Cannot mine.",
+  "itemGroup.wooddiamond": "WoodDiamond Factory"
+}

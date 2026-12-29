@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="wooddiamond"
+version="1.0.0"
+displayName="WoodDiamond Factory"
+authors="Maxutko"
+description='''Завод деревянных кирок ООО «Деревянный алмаз» имени Максима Пилца.'''
+
+[[dependencies.wooddiamond]]
+    modId="forge"
+    mandatory=true
+    versionRange="[36.2.20,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.wooddiamond]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.16.5,1.17)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.wooddiamond]]
+    modId="securitycraft"
+    mandatory=false
+    versionRange="[v1.10,)"
+    ordering="AFTER"
+    side="BOTH"
