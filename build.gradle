@@ -24,10 +24,11 @@ minecraft {
     }
 }
 
-dependencies {
-    repositories {
+repositories {
     mavenCentral()
 }
+
+dependencies {
     minecraft 'net.minecraftforge:forge:1.16.5-36.2.42'
 }
 
