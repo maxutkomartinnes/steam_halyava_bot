@@ -11,8 +11,16 @@ jobs:
           java-version: |
             8
             17
-      - name: Сборка и тесты
-        run: bash ./gradlew build --stacktrace
+          cache: gradle
+      - name: Сборка и тесты (до 3 попыток)
+        run: |
+          bash ./gradlew build --stacktrace && exit 0
+          for attempt in 2 3; do
+            echo "Пауза перед попыткой $attempt"
+            sleep 180
+            bash ./gradlew build --stacktrace --refresh-dependencies && exit 0
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: wooddiamond-jar
