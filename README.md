@@ -25,7 +25,7 @@
     gradlew build          (Windows)
     bash ./gradlew build   (Linux/macOS)
 
-Готовый файл: `build/libs/wooddiamond-1.16.5-1.0.0.jar`.
+Готовый файл: `build/libs/wooddiamond-1.16.5-1.1.0.jar`.
 
 ## Установка
 
@@ -53,6 +53,8 @@ Forge 1.16.5 (36.2.42 или новее из ветки 36.2). В папку `mo
 | `defect <0–100>` | процент брака (5) |
 | `price <1–64>` | условная цена для учёта |
 | `warehouse expand` | +8 сундуков (с 32 до 64) |
+| `delivery [1–5]` | фура: 192 доски и 128 палок за рейс, бесплатно |
+| `upgrade` | добавить свет и кнопки фуры в уже построенный завод |
 | `password <4–16 цифр>` | пароль дверей |
 | `access <пароль>` | вход без SecurityCraft |
 | `demolish`, затем `demolish confirm <код>` | снос |

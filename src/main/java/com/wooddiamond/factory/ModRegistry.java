@@ -34,6 +34,8 @@ public final class ModRegistry {
     public static final RegistryObject<Block> COMPUTER = block("director_computer", () -> new ComputerBlock(props()));
     public static final RegistryObject<Block> CONTROLLER = block("production_controller", () -> new ControllerBlock(props()));
 
+    public static final RegistryObject<Block> DELIVERY = block("delivery_terminal", () -> new DeliveryBlock(props()));
+
     public static final RegistryObject<Item> DEFECTIVE_PICKAXE = ITEMS.register("defective_pickaxe",
             () -> new DefectivePickaxeItem(new Item.Properties().stacksTo(1).tab(GROUP)));
 

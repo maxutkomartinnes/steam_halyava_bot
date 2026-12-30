@@ -39,6 +39,10 @@ public class DirectorScreen extends Screen {
             }));
             button.active = i != tab;
         }
+        if (tabs[tab] == Plant.Tab.PRODUCTION || tabs[tab] == Plant.Tab.WAREHOUSE) {
+            addButton(new Button(left + 4, top + H - 22, 150, 20, new StringTextComponent("Заказать фуру с сырьём"),
+                    b -> Network.sendAction(new Network.Action(snapshot.computer, "delivery", 0))));
+        }
         if (tabs[tab] == Plant.Tab.SETTINGS) {
             int y = top + 140;
             action(left + 4, y, "Медленнее", "speed", 20);
@@ -71,7 +75,7 @@ public class DirectorScreen extends Screen {
         fill(stack, left, top, left + W, top + H, 0xE0202020);
         font.draw(stack, "ООО «Деревянный алмаз»", left + 6, top + 6, 0xE8C070);
         List<String> lines = snapshot.tabs.get(tab);
-        int max = tab == Plant.Tab.SETTINGS.ordinal() ? 8 : 13;
+        int max = tab == Plant.Tab.SETTINGS.ordinal() ? 8 : 11;
         for (int i = 0; i < lines.size() && i < max; i++) {
             String line = i == max - 1 && lines.size() > max ? "... и ещё " + (lines.size() - i) : lines.get(i);
             font.draw(stack, line, left + 8, top + 66 + i * 11, 0xFFFFFF);

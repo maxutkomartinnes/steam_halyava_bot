@@ -86,6 +86,7 @@ public final class Plant implements ProductionEngine.Inventories {
     void tick(Random random) {
         if (!isLoaded()) return;
         if (data.engine.tick(this, random)) data.setDirty();
+        if (data.truckTick >= 0) Delivery.tick(this);
         if (world.getGameTime() % 40 == 0) refreshStock();
     }
 
@@ -96,6 +97,10 @@ public final class Plant implements ProductionEngine.Inventories {
             if (tile instanceof ChestTileEntity) result.add((ChestTileEntity) tile);
         }
         return result;
+    }
+
+    List<ChestTileEntity> intake() {
+        return chests(blueprint().intakeChests);
     }
 
     private static boolean isPlank(ItemStack stack) {
@@ -198,6 +203,7 @@ public final class Plant implements ProductionEngine.Inventories {
                 out.add("Скорость: 1 кирка за " + e.ticksPerItem + " тиков на линию");
                 out.add("Линий: " + e.lines + ", заданий в работе: " + e.jobs.size());
                 out.add("Сырьё: досок " + data.rawPlanks + ", палок " + data.rawSticks);
+                if (data.truckTick >= 0) out.add("Фура с сырьём в пути");
                 for (ProductionEngine.Job job : e.jobs) out.add(" - " + job.stage.title);
                 break;
             case WAREHOUSE:

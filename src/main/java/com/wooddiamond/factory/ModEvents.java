@@ -11,12 +11,23 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public final class ModEvents {
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent event) {
         ModCommands.register(event.getDispatcher());
+    }
+
+    /** Блоки фуры нельзя добывать, иначе это бесплатный бетон. */
+    @SubscribeEvent
+    public static void truck(BlockEvent.BreakEvent event) {
+        if (!(event.getWorld() instanceof ServerWorld)) return;
+        Plant plant = Plant.find(((ServerWorld) event.getWorld()).getServer());
+        if (plant == null || plant.world != event.getWorld()) return;
+        long pos = event.getPos().asLong();
+        for (long truck : plant.data.truckBlocks) if (truck == pos) event.setCanceled(true);
     }
 
     /** С жителями-сотрудниками нельзя торговать. */

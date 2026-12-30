@@ -24,6 +24,10 @@ public class PlantData extends WorldSavedData {
     public int chestCount = Blueprint.BASE_CHESTS;
     public boolean securityCraft;
     public int workerCount;
+    /** -1 — фуры нет. */
+    public int truckTick = -1;
+    public int cargoPlanks, cargoSticks;
+    public long[] truckBlocks = new long[0];
     public ProductionEngine engine = new ProductionEngine();
     /** Что стояло на месте постройки: записи {pos, state}. */
     public ListNBT originals = new ListNBT();
@@ -43,6 +47,9 @@ public class PlantData extends WorldSavedData {
         engine = new ProductionEngine();
         originals = new ListNBT();
         chestCount = Blueprint.BASE_CHESTS;
+        truckTick = -1;
+        cargoPlanks = cargoSticks = 0;
+        truckBlocks = new long[0];
         workerCount = stockPickaxes = stockFree = stockChests = rawPlanks = rawSticks = defectStored = 0;
         setDirty();
     }
@@ -61,6 +68,11 @@ public class PlantData extends WorldSavedData {
         workerCount = tag.getInt("workerCount");
         engine = ProductionEngine.load(tag.getString("engine"));
         originals = tag.getList("originals", 10);
+        // В мирах от версии 1.0 этих полей нет.
+        truckTick = tag.contains("truckTick") ? tag.getInt("truckTick") : -1;
+        cargoPlanks = tag.getInt("cargoPlanks");
+        cargoSticks = tag.getInt("cargoSticks");
+        truckBlocks = tag.getLongArray("truckBlocks");
         stockPickaxes = tag.getInt("stockPickaxes");
         stockFree = tag.getInt("stockFree");
         stockChests = tag.getInt("stockChests");
@@ -83,6 +95,10 @@ public class PlantData extends WorldSavedData {
         tag.putInt("workerCount", workerCount);
         tag.putString("engine", engine.save());
         tag.put("originals", originals);
+        tag.putInt("truckTick", truckTick);
+        tag.putInt("cargoPlanks", cargoPlanks);
+        tag.putInt("cargoSticks", cargoSticks);
+        tag.putLongArray("truckBlocks", truckBlocks);
         tag.putInt("stockPickaxes", stockPickaxes);
         tag.putInt("stockFree", stockFree);
         tag.putInt("stockChests", stockChests);

@@ -37,6 +37,7 @@ blocks = {
     'qc_station': ((80, 200, 210, 255), [(5, 7), (6, 8), (7, 9), (8, 8), (9, 7), (10, 6), (11, 5)]),
     'shipping_station': ((210, 100, 80, 255), line(7) + [(9, 5), (10, 6), (10, 8), (9, 9)]),
     'director_computer': ((110, 220, 130, 255), line(4, 4, 9) + line(6, 4, 11) + line(8, 4, 7)),
+    'delivery_terminal': ((240, 150, 40, 255), line(6, 4, 9) + line(7, 4, 11) + line(8, 4, 11) + [(5, 9), (10, 9)]),
     'production_controller': ((230, 70, 70, 255), [(x, y) for x in (5, 6, 9, 10) for y in (5, 6)] + line(8, 5, 10)),
 }
 names = {
@@ -46,6 +47,7 @@ names = {
     'qc_station': ('Станция контроля качества', 'Quality Control Station'),
     'shipping_station': ('Станция отправки', 'Shipping Station'),
     'director_computer': ('Компьютер директора', "Director's Computer"),
+    'delivery_terminal': ('Пульт заказа фуры', 'Delivery Terminal'),
     'production_controller': ('Пульт производства', 'Production Controller'),
 }
 

@@ -1,6 +1,7 @@
 package com.wooddiamond.factory.net;
 
 import com.wooddiamond.factory.Builder;
+import com.wooddiamond.factory.Delivery;
 import com.wooddiamond.factory.ModRegistry;
 import com.wooddiamond.factory.Plant;
 import com.wooddiamond.factory.Texts;
@@ -114,6 +115,11 @@ public final class Network {
             case "expand": {
                 String error = Builder.expand(plant, player);
                 if (error != null) Texts.tell(player, error);
+                break;
+            }
+            case "delivery": {
+                String error = Delivery.order(plant, 1);
+                Texts.tell(player, error == null ? "Фура выехала к складу." : error);
                 break;
             }
             default:

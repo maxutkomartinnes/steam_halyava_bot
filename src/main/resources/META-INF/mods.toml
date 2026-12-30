@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="wooddiamond"
-version="1.0.0"
+version="1.1.0"
 displayName="WoodDiamond Factory"
 authors="Maxutko"
 description='''Завод деревянных кирок ООО «Деревянный алмаз» имени Максима Пилца.'''

@@ -2,6 +2,7 @@ import com.wooddiamond.factory.core.Blueprint;
 import com.wooddiamond.factory.core.Blueprint.Cell;
 import com.wooddiamond.factory.core.Blueprint.Pos;
 import com.wooddiamond.factory.core.ProductionEngine;
+import com.wooddiamond.factory.core.Truck;
 
 import java.util.*;
 
@@ -220,9 +221,69 @@ public class CoreTest {
         }
     }
 
+    static boolean transparent(Cell c) {
+        if (c == null) return true;
+        String n = c.block;
+        return n.equals("minecraft:air") || n.contains("glass") || n.equals(Blueprint.SEC_GLASS) || n.endsWith("door")
+                || n.equals(Blueprint.SEC_DOOR) || n.endsWith("_sign") || n.endsWith("chest") || n.endsWith("carpet")
+                || n.endsWith("fence") || n.endsWith("pressure_plate") || n.endsWith("lectern") || n.endsWith("hopper")
+                || n.endsWith("flower_pot") || n.equals(Blueprint.CAMERA);
+    }
+
+    static boolean fullFloor(Cell c) {
+        return c != null && !transparent(c) && !c.block.endsWith("_slab") && !c.block.endsWith("_stairs")
+                && !c.block.endsWith("sea_lantern");
+    }
+
+    /** Свет от блоков: -1 за шаг; монстры появляются при 7 и ниже. */
+    static void lighting() {
+        Blueprint b = Blueprint.create(Blueprint.MAX_CHESTS);
+        Map<Pos, Integer> light = new HashMap<>();
+        Deque<Pos> q = new ArrayDeque<>();
+        b.cells.forEach((p, c) -> {
+            if (c.block.endsWith("sea_lantern")) {
+                light.put(p, 15);
+                q.add(p);
+            }
+        });
+        int[][] d = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+        while (!q.isEmpty()) {
+            Pos p = q.poll();
+            int next = light.get(p) - 1;
+            for (int[] s : d) {
+                Pos n = new Pos(p.x + s[0], p.y + s[1], p.z + s[2]);
+                if (next > 0 && transparent(b.cells.get(n)) && light.getOrDefault(n, 0) < next) {
+                    light.put(n, next);
+                    q.add(n);
+                }
+            }
+        }
+        List<String> dark = new ArrayList<>();
+        int[][] rooms = {{1, 15, 1, 13}, {21, 39, 1, 27}};
+        for (int[] r : rooms)
+            for (int x = r[0]; x <= r[1]; x++)
+                for (int z = r[2]; z <= r[3]; z++)
+                    for (int y = 1; y <= (r[0] == 1 ? 14 : 4); y++) {
+                        Cell here = b.cells.get(new Pos(x, y, z));
+                        boolean free = here == null || here.block.equals("minecraft:air") || here.block.endsWith("carpet");
+                        if (free && transparent(b.cells.get(new Pos(x, y + 1, z))) && fullFloor(b.cells.get(new Pos(x, y - 1, z)))
+                                && light.getOrDefault(new Pos(x, y, z), 0) <= 7) dark.add(new Pos(x, y, z).toString());
+                    }
+        check(dark.isEmpty(), "dark " + dark.size() + ": " + dark);
+    }
+
+    static void truck() {
+        check(Truck.headX(0) == Truck.START_X && Truck.headX(Truck.UNLOAD_TICK) == Truck.STOP_X, "маршрут фуры");
+        Blueprint b = Blueprint.create(Blueprint.MAX_CHESTS);
+        for (int t = 0; t < Truck.TOTAL; t++)
+            for (Pos p : Truck.cells(Truck.headX(t)).keySet()) check(!b.cells.containsKey(p), "фура врезалась " + p);
+    }
+
     public static void main(String[] args) {
         engine();
         blueprint();
+        lighting();
+        truck();
         System.out.println("OK: " + checks + " проверок");
     }
 }

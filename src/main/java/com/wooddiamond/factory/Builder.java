@@ -275,6 +275,7 @@ public final class Builder {
             for (int z = Math.min(a.getZ(), b.getZ()); z <= Math.max(a.getZ(), b.getZ()); z += 8)
                 world.getChunk(x >> 4, z >> 4);
 
+        Delivery.erase(plant);
         // Сырьё из незавершённых заданий возвращается.
         int jobs = data.engine.jobs.size();
         BlockPos drop = plant.toWorld(new Blueprint.Pos(Blueprint.ENTRANCE_X, 1, -2));
@@ -313,6 +314,37 @@ public final class Builder {
                 world.setBlock(pos, NBTUtil.readBlockState(record.getCompound("state")), 2);
         }
         data.reset();
+    }
+
+    /**
+     * Добавляет лампы и кнопки фуры в уже построенный завод, не трогая сундуки.
+     * @return сколько блоков изменено или -1, если чанки не загружены.
+     */
+    public static int upgrade(Plant plant, ServerPlayerEntity player) {
+        if (!plant.isLoaded()) return -1;
+        int changed = 0;
+        List<Map.Entry<Blueprint.Pos, Blueprint.Cell>> signs = new ArrayList<>();
+        for (Map.Entry<Blueprint.Pos, Blueprint.Cell> entry : plant.blueprint().cells.entrySet()) {
+            Blueprint.Cell cell = entry.getValue();
+            BlockPos pos = plant.toWorld(entry.getKey());
+            BlockState current = plant.world.getBlockState(pos);
+            if (cell.block.equals("minecraft:sea_lantern")) {
+                Block b = current.getBlock();
+                if (b != Blocks.STONE_BRICKS && b != Blocks.POLISHED_ANDESITE && b != Blocks.OAK_PLANKS
+                        && b != Blocks.SMOOTH_STONE && b != Blocks.YELLOW_CONCRETE && b != Blocks.SPRUCE_PLANKS) continue;
+                plant.world.setBlock(pos, Blocks.SEA_LANTERN.defaultBlockState(), 2);
+                changed++;
+            } else if (cell.block.equals("wooddiamond:delivery_terminal")) {
+                if (!current.isAir()) continue;
+                place(plant, entry.getKey(), cell, player);
+                changed++;
+            } else if (cell.sign != null && cell.sign[2].equals("ЗАКАЗА ФУРЫ") && current.isAir()) {
+                signs.add(entry);
+            }
+        }
+        for (Map.Entry<Blueprint.Pos, Blueprint.Cell> entry : signs) place(plant, entry.getKey(), entry.getValue(), player);
+        plant.data.setDirty();
+        return changed;
     }
 
     /** Добавляет ряд из 8 сундуков. @return текст ошибки или null. */

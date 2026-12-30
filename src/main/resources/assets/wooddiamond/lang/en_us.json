@@ -5,6 +5,7 @@
   "block.wooddiamond.qc_station": "Quality Control Station",
   "block.wooddiamond.shipping_station": "Shipping Station",
   "block.wooddiamond.director_computer": "Director's Computer",
+  "block.wooddiamond.delivery_terminal": "Delivery Terminal",
   "block.wooddiamond.production_controller": "Production Controller",
   "item.wooddiamond.defective_pickaxe": "Defective Wooden Pickaxe — Wood Diamond LLC",
   "item.wooddiamond.defective_pickaxe.desc": "Failed quality control. Cannot mine.",

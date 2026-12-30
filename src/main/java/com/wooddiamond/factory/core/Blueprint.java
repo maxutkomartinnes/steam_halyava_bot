@@ -163,7 +163,35 @@ public final class Blueprint {
         b.productionFloor();
         b.office();
         b.warehouse(warehouseChests);
+        b.floorLamps();
         return b;
+    }
+
+    /** Лампы в полу: без них внутри темнее 8 и спавнятся монстры. */
+    private void floorLamps() {
+        for (int y : new int[]{0, 5, 10})
+            for (int x : new int[]{3, 8, 13})
+                for (int z : new int[]{2, 7, 12}) floorLamp(x, y, z);
+        // Частая сетка на складе, чтобы было по-настоящему светло.
+        for (int x : new int[]{22, 26, 30, 34, 38})
+            for (int z : new int[]{2, 6, 10, 14, 18, 22, 26}) floorLamp(x, 0, z);
+        for (int x = WAREHOUSE_X + 2; x < MAX_X; x += 4)
+            for (int z = 2; z < MAX_Z; z += 4) floorLamp(x, 6, z);
+        // Углы тамбуров за защищёнными стенами.
+        floorLamp(1, 5, 1);
+        floorLamp(1, 5, 9);
+        floorLamp(15, 10, 1);
+        floorLamp(15, 10, 9);
+        for (int x : new int[]{23, 27, 33, 37})
+            for (int z : new int[]{3, 8, 13, 18, 23, 26}) floorLamp(x, 0, z);
+    }
+
+    /** Заменяет только сплошной пол: проёмы лестниц и ступени не трогает. */
+    private void floorLamp(int x, int y, int z) {
+        Cell c = cells.get(new Pos(x, y, z));
+        if (c != null && (c.block.equals("minecraft:stone_bricks") || c.block.equals("minecraft:polished_andesite")
+                || c.block.equals("minecraft:oak_planks") || c.block.equals("minecraft:smooth_stone")
+                || c.block.equals("minecraft:yellow_concrete") || c.block.equals("minecraft:spruce_planks"))) lamp(x, y, z);
     }
 
     private void mainBuilding() {
@@ -247,6 +275,8 @@ public final class Blueprint {
         // Участок 1: приёмка сырья
         for (int x = 5; x <= 9; x++) chest(x, 6, 1, "south", intakeChests);
         set(10, 6, 1, "wooddiamond:intake_station", "facing=south");
+        set(11, 6, 1, "wooddiamond:delivery_terminal", "facing=south");
+        sign(11, 7, 1, "south", "", "КНОПКА", "ЗАКАЗА ФУРЫ", "");
         sign(7, 8, 1, "south", "УЧАСТОК №1", "ПРИЁМКА", "доски и палки", "сюда!");
         worker(8, 6, 3, "Заготовщик сырья", "toolsmith", "north");
 
@@ -328,6 +358,8 @@ public final class Blueprint {
         set(x1 + 1, 1, 1, "minecraft:barrel", "facing=up");
         set(x1 + 2, 1, 1, "minecraft:barrel", "facing=up");
         set(x1 + 1, 1, 2, "minecraft:barrel", "facing=up");
+        set(x1 + 5, 1, 1, "wooddiamond:delivery_terminal", "facing=south");
+        sign(x1 + 5, 2, 1, "south", "", "КНОПКА", "ЗАКАЗА ФУРЫ", "");
         sign(x1 + 4, 2, 1, "south", "", "ЗОНА", "РАЗГРУЗКИ", "");
         worker(mid - 3, 1, 3, "Кладовщик склада", "leatherworker", "east");
         sign(x2 - 4, 2, 1, "south", "ХРАНЕНИЕ", "деревянных", "кирок", "");

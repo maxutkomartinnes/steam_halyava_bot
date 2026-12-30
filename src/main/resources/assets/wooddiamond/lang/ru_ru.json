@@ -5,6 +5,7 @@
   "block.wooddiamond.qc_station": "Станция контроля качества",
   "block.wooddiamond.shipping_station": "Станция отправки",
   "block.wooddiamond.director_computer": "Компьютер директора",
+  "block.wooddiamond.delivery_terminal": "Пульт заказа фуры",
   "block.wooddiamond.production_controller": "Пульт производства",
   "item.wooddiamond.defective_pickaxe": "Бракованная деревянная кирка — ООО «Деревянный алмаз»",
   "item.wooddiamond.defective_pickaxe.desc": "Не прошла контроль качества. Для копания непригодна.",

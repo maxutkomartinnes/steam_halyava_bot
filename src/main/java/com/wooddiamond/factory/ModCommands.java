@@ -45,6 +45,14 @@ public final class ModCommands {
             plant.apply("enabled", 0);
             return ok(ctx, "Производство остановлено.");
         })));
+        root.then(Commands.literal("delivery")
+                .executes(c -> admin(c, (ctx, plant) -> deliver(ctx, plant, 1)))
+                .then(Commands.argument("loads", IntegerArgumentType.integer(1, 5))
+                        .executes(c -> admin(c, (ctx, plant) -> deliver(ctx, plant, IntegerArgumentType.getInteger(ctx, "loads"))))));
+        root.then(Commands.literal("upgrade").executes(c -> admin(c, (ctx, plant) -> {
+            int changed = Builder.upgrade(plant, ctx.getSource().getPlayerOrException());
+            return changed < 0 ? fail(ctx, "Подойдите ближе к заводу.") : ok(ctx, "Завод обновлён, изменено блоков: " + changed);
+        })));
         root.then(setting("speed", 20, 72000));
         root.then(setting("lines", 1, 5));
         root.then(setting("defect", 0, 100));
@@ -59,6 +67,11 @@ public final class ModCommands {
                 .then(Commands.literal("confirm").then(Commands.argument("code", StringArgumentType.word())
                         .executes(c -> admin(c, ModCommands::demolish)))));
         dispatcher.register(root);
+    }
+
+    private static int deliver(CommandContext<CommandSource> c, Plant plant, int loads) {
+        String error = Delivery.order(plant, loads);
+        return error == null ? ok(c, "Фура выехала к складу.") : fail(c, error);
     }
 
     private static int ok(CommandContext<CommandSource> c, String message) {
